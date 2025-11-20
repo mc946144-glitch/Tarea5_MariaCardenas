@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Datos Personales</title>
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script src="datos.js"></script>
+    <script>
+        emailjs.init("otuNoO2UKU2T0jvTvY");  /* ← reemplaza con tu clave pública */
+
+        function enviarDatos(e) {
+            e.preventDefault();
+
+            emailjs.sendForm("service_clur31a", "template_b1f9i19", "formDatos")
+            .then(() => alert("Datos enviados correctamente."))
+            .catch(() => alert("Error al enviar los datos."));
+        }
+    </script>
+
+    <style>
+        body {
+            background: #e8f5e9;
+            font-family: Arial;
+            padding: 20px;
+        }
+        .btn {
+            background: #43a047;
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        form {
+            width: 350px;
+            padding: 20px;
+            background: white;
+            margin: auto;
+            border-radius: 10px;
+        }
+        input, select {
+            width: 100%;
+            margin: 8px 0;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Formulario de Datos Personales</h2>
+
+<form id="formDatos" onsubmit="enviarDatos(event)">
+    <label>CI:</label>
+    <input name="ci" required>
+
+    <label>Nombre:</label>
+    <input name="nombre" required>
+
+    <label>Apellido:</label>
+    <input name="apellido" required>
+
+    <label>Dirección:</label>
+    <input name="direccion">
+
+    <label>Sexo:</label>
+    <select name="sexo">
+        <option>Masculino</option>
+        <option>Femenino</option>
+        <option>Otro</option>
+    </select>
+
+    <label>Ciudad:</label>
+    <input name="ciudad">
+
+    <label>Teléfono:</label>
+    <input name="telefono">
+
+    <label>Fecha de nacimiento:</label>
+    <input type="date" name="fecha">
+
+    <label>Correo:</label>
+    <input type="email" name="correo" required>
+
+    <button class="btn" type="submit">Enviar</button>
+</form>
+
+<br>
+<a class="btn" href="index.html">Inicio</a>
+<a class="btn" href="encuesta.html">Formulario de Encuesta</a>
+
+</body>
+</html>

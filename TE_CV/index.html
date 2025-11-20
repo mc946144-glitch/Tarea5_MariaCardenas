@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Página Principal</title>
+    <style>
+        body {
+            text-align: center;
+            background: linear-gradient(to right, #90caf9, #e3f2fd);
+            font-family: Arial;
+            padding-top: 50px;
+        }
+        .btn {
+            display: inline-block;
+            margin: 15px;
+            padding: 15px 25px;
+            background: #1976d2;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.3s;
+            font-size: 20px;
+        }
+        .btn:hover { background: #0d47a1; transform: scale(1.1); }
+        img { width: 200px; animation: mover 3s infinite alternate; }
+        @keyframes mover {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Bienvenido a mi sitio web</h1>
+    <img src="https://cdn-icons-png.flaticon.com/512/5234/5234311.png">
+
+    <div>
+        <a class="btn" href="datos.html">Formulario de Datos Personales</a>
+        <a class="btn" href="encuesta.html">Formulario de Encuesta</a>
+    </div>
+
+</body>
+</html>

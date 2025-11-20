@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Encuesta</title>
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script src="encuesta.js"></script>
+    <script>
+        emailjs.init("otuNoO2UKU2T0jvTvY");  
+
+        function enviarEncuesta(e) {
+            e.preventDefault();
+
+            emailjs.sendForm("service_clur31a", "template_l67h94p", "formEncuesta")
+            .then(() => alert("Encuesta enviada. ¡Gracias!"))
+            .catch(() => alert("Error al enviar."));
+        }
+    </script>
+
+    <style>
+        body {
+            background: #fff3e0;
+            font-family: Arial;
+            padding: 20px;
+        }
+        .btn {
+            background: #fb8c00;
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        form {
+            width: 350px;
+            padding: 20px;
+            background: white;
+            margin: auto;
+            border-radius: 10px;
+        }
+        textarea, select {
+            width: 100%;
+            margin: 8px 0;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Formulario de Encuesta</h2>
+
+<form id="formEncuesta" onsubmit="enviarEncuesta(event)">
+    <label>Gustos musicales:</label>
+    <textarea name="musica"></textarea>
+
+    <label>Gustos deportivos:</label>
+    <textarea name="deportes"></textarea>
+
+    <label>Nivel de estudios:</label>
+    <select name="estudios">
+        <option>Primaria</option>
+        <option>Secundaria</option>
+        <option>Universidad</option>
+        <option>Postgrado</option>
+    </select>
+
+    <label>Situación laboral:</label>
+    <select name="laboral">
+        <option>Desempleado</option>
+        <option>Trabajando</option>
+        <option>Independiente</option>
+    </select>
+
+    <label>Comentarios adicionales:</label>
+    <textarea name="comentarios"></textarea>
+
+    <button class="btn" type="submit">Enviar Encuesta</button>
+</form>
+
+<br>
+<a class="btn" href="index.html">Inicio</a>
+<a class="btn" href="datos.html">Datos Personales</a>
+
+</body>
+</html>
